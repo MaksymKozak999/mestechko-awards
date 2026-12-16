@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Премия Местечка 2026 — голосование</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ff;--blurple:#5865F2;--gold:#F5C542;--pink:#ff6fb5;--text:#1d1b3a;--muted:#5d5a7d;--line:rgba(29,27,58,.12);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg) radial-gradient(rgba(88,101,242,.16) 1.5px,transparent 1.5px) 0 0/24px 24px;color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:70vmax;height:70vmax;border-radius:50%;z-index:-1;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+body::before{top:-35vmax;left:-25vmax;background:radial-gradient(circle,rgba(255,111,181,.35),transparent 65%)}
+body::after{bottom:-35vmax;right:-25vmax;background:radial-gradient(circle,rgba(245,197,66,.45),transparent 65%);animation-delay:-8s}
+@keyframes drift{to{transform:translate(10vmax,7vmax) scale(1.15)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:32px 20px}
+.center h1{font-size:clamp(2.1rem,8vw,5rem);font-weight:800;max-width:14ch;background:linear-gradient(100deg,var(--blurple),#b45cf0 50%,#f0468f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.glass{background:rgba(255,255,255,.8);border:2px solid #fff;border-radius:24px;box-shadow:0 14px 36px rgba(72,60,160,.14)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blurple);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 30px;border-radius:99px;background:var(--blurple);color:#fff;font-weight:600;box-shadow:0 6px 0 #3a45b8;transition:transform .15s,opacity .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn svg{width:26px;height:26px;fill:#fff}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.wrap{max-width:760px;margin:0 auto}
+.user{display:flex;align-items:center;gap:12px}
+.user img{width:42px;height:42px;border-radius:50%;border:3px solid var(--pink)}
+.user div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.link{color:var(--muted);text-decoration:underline;font-size:.9rem}
+#progressText{font-size:.85rem;color:var(--muted);margin:10px 0 6px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--blurple),var(--pink),var(--gold));transition:width .4s}
+main{padding:32px 16px calc(48px + env(safe-area-inset-bottom))}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+/* Карточки-билеты: у каждой свой цвет и лёгкий наклон */
+.nom{--c:#d9dcff;display:flex;flex-direction:column;gap:8px;min-height:220px;padding:22px;text-align:left;background:var(--c);border:2px solid var(--text);border-radius:22px;box-shadow:6px 6px 0 var(--text);transform:rotate(-1deg);transition:transform .2s,box-shadow .2s}
+.nom:nth-child(even){transform:rotate(1.2deg)}
+.nom:nth-child(5n+2){--c:#ffd6e9}
+.nom:nth-child(5n+3){--c:#ffe9a3}
+.nom:nth-child(5n+4){--c:#c8f3e1}
+.nom:nth-child(5n+5){--c:#d4ecff}
+.nom:hover{transform:rotate(0) translateY(-6px);box-shadow:9px 11px 0 var(--text)}
+.nom .emoji{font-size:2.6rem;line-height:1}
+.nom h2{font-size:1.05rem;font-weight:800}
+.nom .pick{margin-top:auto;padding-top:12px;border-top:2px dashed var(--text);width:100%;font-weight:600;overflow-wrap:anywhere}
+.nom.done .pick{color:#3540b5}
+dialog{margin:auto;width:min(440px,calc(100% - 32px));max-height:85vh;color:var(--text);background:#fff;border:2px solid var(--text);border-radius:24px}
+dialog::backdrop{background:rgba(48,40,110,.45);backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .3s}
+.sheet{padding:24px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.opt{padding:22px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:600;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--blurple)}
+.opt[aria-pressed="true"]{border-color:var(--text);background:var(--gold)}
+.own{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.own label{width:100%;font-weight:600}
+.own input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.own button{padding:12px 18px;border-radius:14px;background:var(--text);color:#fff;font-weight:600}
+.submit{text-align:center;margin-top:36px}
+.submit .btn{width:100%;max-width:380px}
+.submit p{margin-top:14px;font-size:.85rem}
+#error{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:14px 18px;border-radius:14px;background:#ffe0e6;border:2px solid #c4475c;z-index:10;text-align:center}
+.card{max-width:520px;padding:40px 28px}
+.card h2{font-size:1.5rem;margin-bottom:16px}
+.date{margin-top:22px;color:#3540b5;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Цвета искр для каждого элемента */
+:root{--spark:#5865F2}
+.nom:nth-child(5n+1){--spark:#5865F2}
+.nom:nth-child(5n+2){--spark:#f0468f}
+.nom:nth-child(5n+3){--spark:#e0a100}
+.nom:nth-child(5n+4){--spark:#12a875}
+.nom:nth-child(5n+5){--spark:#1f8fe0}
+.opt:nth-child(1){--spark:#f0468f}
+.opt:nth-child(2){--spark:#e0a100}
+.opt:nth-child(3){--spark:#12a875}
+.opt:nth-child(4){--spark:#1f8fe0}
+</style>
+</head>
+<body>
+
+<section id="loading" class="center"><p class="muted">Открываем зал…</p></section>
+
+<section id="login" class="center" hidden>
+  <h1 class="title"></h1>
+  <p class="muted">Ежегодная премия нашего Discord-сервера Местечка</p>
+  <button id="loginBtn" class="btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37A19.8 19.8 0 0 0 15.432 2.855a13.8 13.8 0 0 0-.625 1.283 18.3 18.3 0 0 0-5.487 0 12.6 12.6 0 0 0-.634-1.283A19.7 19.7 0 0 0 3.8 4.372C.71 8.98-.128 13.474.291 17.906a19.9 19.9 0 0 0 5.993 3.03c.483-.659.913-1.357 1.284-2.09a12.9 12.9 0 0 1-2.022-.971c.17-.124.336-.254.497-.387a14.2 14.2 0 0 0 12.15 0c.163.134.329.264.497.387-.645.382-1.323.71-2.025.973.37.732.8 1.43 1.284 2.088a19.8 19.8 0 0 0 6-3.03c.492-5.138-.84-9.591-3.632-13.536M8.02 15.19c-1.183 0-2.157-1.085-2.157-2.419s.956-2.42 2.157-2.42c1.21 0 2.176 1.095 2.157 2.42 0 1.334-.956 2.419-2.157 2.419m7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.42 2.157-2.42c1.21 0 2.176 1.095 2.157 2.42 0 1.334-.946 2.419-2.157 2.419"/></svg>
+    Войти через Discord
+  </button>
+  <p class="muted">1 аккаунт = 1 голос. Всё честно.</p>
+</section>
+
+<section id="vote" hidden>
+  <header><div class="wrap">
+    <div class="user"><img id="avatar" alt=""><div id="hello"></div><button id="logout" class="link">Выйти</button></div>
+    <p id="progressText" aria-live="polite"></p>
+    <div class="bar"><div id="fill"></div></div>
+  </div></header>
+  <main class="wrap">
+    <div id="list"></div>
+    <div class="submit">
+      <button id="send" class="btn" disabled>Отправить мой голос</button>
+      <p class="muted">Изменить голос после отправки нельзя.</p>
+    </div>
+  </main>
+</section>
+
+<section id="success" class="center" hidden>
+  <div class="glass card">
+    <h2>Твой голос уже засчитан!</h2>
+    <p class="muted">Спасибо, что участвуешь. Ждём тебя на церемонии в голосовом канале.</p>
+    <p class="date" id="date"></p>
+  </div>
+</section>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h2 id="mTitle"></h2>
+    <p id="mDesc" class="muted"></p>
+    <div id="mOptions" class="options"></div>
+    <form id="own" class="own">
+      <label for="ownInput">Свой вариант</label>
+      <input id="ownInput" maxlength="40" required placeholder="Впиши имя" autocomplete="off">
+      <button>Выбрать</button>
+    </form>
+    <button id="mClose" class="link">Закрыть</button>
+  </div>
+</dialog>
+
+<div id="error" role="alert" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+// ===== НАСТРОЙКИ =====
+const SUPABASE_URL = 'ТВОЙ_PROJECT_URL';
+const SUPABASE_KEY = 'ТВОЙ_ANON_KEY'; // только anon/publishable, НЕ service_role!
+
+const AWARD_NAME = 'Премия сервера';
+const CEREMONY = 'Церемония: 30 декабря в 20:00, войс «Церемония»';
+
+const CANDIDATES = ["Друг 1", "Друг 2", "Друг 3", "Друг 4"];
+
+const NOMINATIONS = [
+  { id: 'nom_1', emoji: '🏆', title: 'Номинация 1', desc: 'Описание номинации' },
+  { id: 'nom_2', emoji: '😂', title: 'Номинация 2', desc: 'Описание номинации' },
+  { id: 'nom_3', emoji: '🎮', title: 'Номинация 3', desc: 'Описание номинации' },
+  { id: 'nom_4', emoji: '🎤', title: 'Номинация 4', desc: 'Описание номинации' },
+  { id: 'nom_5', emoji: '🔥', title: 'Номинация 5', desc: 'Описание номинации' },
+  // Новая номинация — просто раскомментируй или скопируй строку (id должен быть уникальным):
+  // { id: 'nom_6', title: 'Номинация 6', desc: 'Описание' },
+  // { id: 'nom_7', title: 'Номинация 7', desc: 'Свои кандидаты', candidates: ['Мем 1', 'Мем 2', 'Мем 3', 'Мем 4'] },
+];
+
+// ===== КОД =====
+// Пока ключи не вставлены, сайт работает в демо-режиме (ничего не сохраняет)
+const DEMO = !SUPABASE_URL.startsWith('https://');
+const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const answers = {};
+let user = null;
+
+document.title = `${AWARD_NAME} 2026 — голосование`;
+document.querySelector('.title').textContent = `${AWARD_NAME} 2026`;
+$('date').textContent = CEREMONY;
+
+function show(screen) {
+  ['loading', 'login', 'vote', 'success'].forEach(id => $(id).hidden = id !== screen);
+  window.scrollTo(0, 0);
+}
+
+function fail(message, err) {
+  if (err) console.error(err);
+  $('error').textContent = message;
+  $('error').hidden = false;
+  setTimeout(() => $('error').hidden = true, 6000);
+}
+
+function party() {
+  show('success');
+  if (!window.confetti) return;
+  const base = { colors: ['#F5C542', '#5865F2', '#ffffff'], disableForReducedMotion: true };
+  confetti({ ...base, particleCount: 110, spread: 80, origin: { y: .7 } });
+  setTimeout(() => {
+    confetti({ ...base, particleCount: 50, angle: 60, origin: { x: 0 } });
+    confetti({ ...base, particleCount: 50, angle: 120, origin: { x: 1 } });
+  }, 350);
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function updateProgress() {
+  const done = Object.keys(answers).length, total = NOMINATIONS.length;
+  $('progressText').textContent = `Заполнено ${done} из ${total} номинаций`;
+  $('fill').style.width = `${done / total * 100}%`;
+  $('send').disabled = done !== total;
+}
+
+function renderForm() {
+  $('list').replaceChildren(...NOMINATIONS.map(nom => {
+    const card = el('button', 'glass nom');
+    card.type = 'button';
+    const pick = el('span', 'pick', 'Выбрать кандидата');
+    card.append(el('span', 'emoji', nom.emoji || '⭐'), el('h2', '', nom.title), el('span', 'muted', nom.desc), pick);
+    card.onclick = () => openNomination(nom, card, pick);
+    return card;
+  }));
+  updateProgress();
+}
+
+function openNomination(nom, card, pick) {
+  const list = nom.candidates || CANDIDATES;
+  const choose = name => {
+    answers[nom.id] = name;
+    card.classList.add('done');
+    pick.textContent = `✓ ${name}`;
+    updateProgress();
+    $('modal').close();
+  };
+  $('mTitle').textContent = nom.title;
+  $('modal').style.setProperty('--spark', getComputedStyle(card).getPropertyValue('--spark'));
+  $('mDesc').textContent = nom.desc;
+  $('mOptions').replaceChildren(...list.map(name => {
+    const btn = el('button', 'opt', name);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(answers[nom.id] === name));
+    btn.onclick = () => choose(name);
+    return btn;
+  }));
+  $('ownInput').value = list.includes(answers[nom.id]) ? '' : answers[nom.id] || '';
+  $('own').onsubmit = e => {
+    e.preventDefault();
+    const name = $('ownInput').value.trim();
+    if (name) choose(name);
+    else { $('ownInput').value = ''; $('own').reportValidity(); }
+  };
+  $('modal').showModal();
+  raiseCursor(); // чтобы эффект был виден поверх окна
+}
+
+$('mClose').onclick = () => $('modal').close();
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').close(); };
+
+const userName = () => {
+  const m = user.user_metadata || {};
+  return m.full_name || m.name || m.user_name || 'друг';
+};
+
+async function openFor(currentUser) {
+  user = currentUser;
+  if (!DEMO) {
+    const { data, error } = await db.from('votes').select('user_id').eq('user_id', user.id).maybeSingle();
+    if (error) { show('login'); return fail('Не удалось проверить голос. Обнови страницу.', error); }
+    if (data) return party();
+  }
+  $('hello').textContent = `Привет, ${userName()}!`;
+  $('avatar').src = user.user_metadata.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png';
+  renderForm();
+  show('vote');
+}
+
+$('loginBtn').onclick = async () => {
+  if (DEMO) {
+    fail('Демо-режим: вставь ключи Supabase, чтобы включить вход.');
+    return openFor({ id: 'demo', user_metadata: { full_name: 'Гость' } });
+  }
+  const { error } = await db.auth.signInWithOAuth({
+    provider: 'discord',
+    // без #hash и ?query, чтобы старые ошибки входа не копились в адресе
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if (error) fail('Не получилось открыть Discord. Попробуй ещё раз.', error);
+};
+
+$('logout').onclick = async () => {
+  if (db) await db.auth.signOut();
+  location.reload();
+};
+
+$('send').onclick = async () => {
+  $('send').disabled = true;
+  if (!DEMO) {
+    const { error } = await db.from('votes').insert({ user_id: user.id, discord_name: userName(), answers });
+    // 23505 = голос этого пользователя уже есть (например, отправил из другой вкладки)
+    if (error && error.code !== '23505') {
+      $('send').disabled = false;
+      return fail('Голос не отправился. Проверь интернет и нажми ещё раз.', error);
+    }
+  }
+  party();
+};
+
+(async () => {
+  if (DEMO) return show('login');
+  try {
+    const { data: { session } } = await db.auth.getSession();
+    if (session) await openFor(session.user);
+    else show('login');
+  } catch (err) {
+    show('login');
+    fail('Нет связи с сервером. Обнови страницу.', err);
+  }
+})();
+
+// ===== ЭФФЕКТ КУРСОРА: в цвет элемента под курсором, иначе белые =====
+let raiseCursor = () => {};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;pointer-events:none;z-index:50';
+  document.body.append(canvas);
+  if (canvas.showPopover) {
+    canvas.popover = 'manual';
+    canvas.showPopover();
+    raiseCursor = () => { canvas.hidePopover(); canvas.showPopover(); };
+  }
+
+  const TARGETS = 'button, input';
+  const sparks = [];
+  let color = '#5865F2';
+  let hovered = null;
+
+  function resize() {
+    const k = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * k;
+    canvas.height = innerHeight * k;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  function spawn(x, y, count, power) {
+    for (let i = 0; i < count && sparks.length < 120; i++) {
+      sparks.push({ x, y, color: hovered ? color : '#ffffff', life: 1, size: 8 + Math.random() * 10,
+        vx: (Math.random() - .5) * power, vy: (Math.random() - .5) * power });
+    }
+  }
+
+  addEventListener('pointerover', e => {
+    const target = e.target.closest(TARGETS);
+    if (target === hovered) return;
+    hovered = target;
+    if (!target) return; // вне элементов искры белые
+    color = getComputedStyle(target).getPropertyValue('--spark').trim() || color;
+    spawn(e.clientX, e.clientY, 14, 5);
+  });
+
+  addEventListener('pointermove', e => {
+    if (Math.random() < .4) spawn(e.clientX, e.clientY, 1, 1.5);
+  });
+
+  (function frame() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.vy += .05; p.life -= .025;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      // белым искрам нужна тень, иначе их не видно на светлом фоне
+      ctx.shadowColor = p.color === '#ffffff' ? '#4b43b8' : 'transparent';
+      ctx.shadowBlur = 5;
+      ctx.font = `${p.size}px sans-serif`;
+      ctx.fillText('✦', p.x, p.y);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  })();
+}
+</script>
+</body>
+</html>
