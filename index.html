@@ -120,11 +120,37 @@ main{padding:32px 16px calc(48px + env(safe-area-inset-bottom))}
 .nom:nth-child(5n+4){--c:var(--c4);--a:var(--a4)}
 .nom:nth-child(5n+5){--c:var(--c5);--a:var(--a5)}
 .nom:hover{transform:rotate(0) translateY(-6px);box-shadow:8px 11px 0 var(--shadow-card);border-color:var(--a)}
-.nom .emoji{font-size:3rem;line-height:1}
+.nom .emoji{
+  font-size:3rem;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+}
+.nom .emoji svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
 .nom h2{font-size:1.22rem;font-weight:800}
 .nom .muted{font-size:.98rem}
 .nom .pick{margin-top:auto;padding-top:14px;border-top:1.5px dashed var(--line);width:100%;font-weight:600;font-size:.98rem;overflow-wrap:anywhere}
 .nom.done .pick{color:var(--picked-text)}
+
+/* Главная номинация на всю ширину сверху */
+.nom.featured{
+  grid-column:1 / -1;
+  --a:var(--gold);
+  min-height:190px;
+  padding:32px;
+  transform:none;
+  border-top:6px solid var(--gold);
+}
+.nom.featured:hover{transform:translateY(-4px);border-color:var(--gold)}
+.nom.featured h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.nom.featured .muted{max-width:58ch;font-size:1.02rem}
 
 /* Более прямоугольное и широкое попап-окно */
 dialog{
@@ -157,8 +183,14 @@ dialog[open]{animation:pop .28s}
   gap:18px;
   margin:20px 0 18px;
 }
+/* Сетка для списка всех участников без медиа-моментов */
+.candidates-grid.names-only{
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:10px;
+}
 @media (max-width:560px){
   .candidates-grid{grid-template-columns:1fr}
+  .candidates-grid.names-only{grid-template-columns:1fr 1fr}
   .sheet{padding:18px}
 }
 
@@ -192,7 +224,7 @@ dialog[open]{animation:pop .28s}
 .cand-media video{
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
   display:block;
 }
 .cand-placeholder{
@@ -259,10 +291,35 @@ dialog[open]{animation:pop .28s}
 .nom:nth-child(5n+3){--spark:#f5c542}
 .nom:nth-child(5n+4){--spark:#3dd6a3}
 .nom:nth-child(5n+5){--spark:#5cb8ff}
+.nom.featured{--spark:#f5c542}
 .cand:nth-child(1){--spark:#ff6fb5}
 .cand:nth-child(2){--spark:#f5c542}
 .cand:nth-child(3){--spark:#3dd6a3}
 .cand:nth-child(4){--spark:#5cb8ff}
+
+.cand-media.is-cover img,
+.cand-media.is-cover video{
+  object-fit:fill;
+}
+
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+#fill{
+  position:relative;
+  height:100%;width:0;
+  background:var(--text);
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+  overflow:hidden;
+}
+#fill::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-100%);
+  animation:barShine 2.4s ease-in-out infinite;
+}
+@keyframes barShine{
+  to{transform:translateX(100%)}
+}
 </style>
 </head>
 <body>
@@ -337,104 +394,214 @@ const SERVER_AVATAR = 'img/mestechko_avatar.webp';
 const AWARD_NAME = 'Премия сервера Местечка';
 const CEREMONY = 'Церемония: 30 декабря в 20:00, войс «Церемония»';
 
-// В каждой номинации ровно 4 кандидата со своим моментом:
-// type: 'image' (скриншот) или 'video' (mp4/webm нарезка)
-// media: путь к файлу, например 'img/moment1.jpg' или 'videos/clip1.mp4' (оставь '' для заглушки)
+const ALL_CANDIDATES = [
+  'Саня(gnomqt)', 'Ансар(Answere)', 'Адель(jnsixd)', 'Максим(eclipse)', 'Богенбай(soretta)',
+  'Леха(lilniga)', 'Богдан(yuuto999)', 'Дима(dimavix)', 'Дмитрий(sunrise)','Тарас(sssauce)','Артем(engelkannweinen)',
+  'Володя(просто вова)', 'Олег(ol3garh)', 'Дима(sandro)', 'Никита(ultra jew)', 'Данила(painz000r)', 'Катя(marcihaze)'
+];
+
+const ALL_CANDIDATES_KING = [
+  'Саня(gnomqt)', 'Ансар(Answere)', 'Адель(jnsixd)', 'Максим(eclipse)', 'Богенбай(soretta)',
+  'Леха(lilniga)', 'Богдан(yuuto999)', 'Дима(dimavix)', 'Дмитрий(sunrise)','Артем(engelkannweinen)',
+  'Володя(просто вова)', 'Олег(ol3garh)', 'Дима(sandro)', 'Никита(ultra jew)', 'Данила(painz000r)'
+];
+
 const NOMINATIONS = [
   {
-    id: 'nom_1', emoji: '🏆', title: 'Пидарас года', desc: 'Описание номинации',
+    id: 'mestechko_king',
+    emoji: '👑',
+    title: 'Mestechko King',
+    desc: 'Главная награда года. Человек, на котором держался весь сервер, мемы, войсы и вайб 2026-го.',
+    featured: true,
+    noMedia: true,
+    candidates: ALL_CANDIDATES_KING
+  },
+  {
+    id: 'mestechko_queen',
+    emoji: '👑',
+    title: 'Mestechko Queen',
+    desc: 'Главная награда года.',
+    featured: true,
+    coverMedia: true,
     candidates: [
-      { name: 'Саня(gnomqt)', moment: 'Описание момента 1', type: 'image', media: 'img/divayni.png' },
-      { name: 'Ансар(Answere)', moment: 'Описание момента 2', type: 'video', media: 'vid/scorpion.mp4' },
-      { name: 'Адель(jnsixd)', moment: 'Описание момента 3', type: 'image', media: '' },
-      { name: 'Максим(eclipse)', moment: 'Описание момента 4', type: 'video', media: '' },
+      { name: 'Богдан(yuuto999)', moment: 'Описание момента 1', type: 'image', media: 'img/bogdan.jpg' },
+      { name: 'Катя(marcihaze)', moment: 'Описание момента 2', type: 'image', media: 'img/katya.jpg'},
+      { name: 'Саня(gnomqt)', moment: 'Описание момента 3', type: 'image', media: 'img/sanya.jpg'},
+      { name: 'Тарас(sssauce)', moment: 'Описание момента 4', type: 'image', media: 'img/taras.jfif'},
     ]
   },
   {
-    id: 'nom_2', emoji: '😂', title: 'Дотер года', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Олег(ol3garh)', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Данила(painz000r)', moment: 'Описание момента 2', type: 'video', media: '' },
-      { name: 'Максим(eclipse)', moment: 'Описание момента 3', type: 'image', media: '' },
-      { name: 'Дима(dimavix)', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
+    id: 'doter_of_year',
+    emoji: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="#A93226"/>
+      <path d="M12 16L22 12L52 44L46 54L12 16Z" fill="#F4F3FF"/>
+      <path d="M40 12L52 16L48 26L38 22L40 12Z" fill="#F4F3FF"/>
+      <path d="M12 42L24 38L28 48L16 52L12 42Z" fill="#F4F3FF"/>
+    </svg>`,
+    noMedia: true,
+    title: 'Дотер года',
+    multi: true,
+    maxSelect: 5,
+    desc: 'Лучший игрок в Dota 2 (можна выбрать несколько кандидатов)',
+    candidates: ALL_CANDIDATES
   },
   {
-    id: 'nom_3', emoji: '🎮', title: "CS'er года", desc: 'Описание номинации',
-    candidates: [
-      { name: 'Богенбай(soretta)', moment: 'Описание момента 1', type: 'video', media: '' },
-      { name: 'Леха(lilniga)', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Богдан(yuuto999)', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Дима(sandro)', moment: 'Описание момента 4', type: 'image', media: '' },
-    ]
+    id: 'cser_of_year',
+    emoji: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="#1F242D"/>
+      <circle cx="32" cy="32" r="16" stroke="#F5C542" stroke-width="4"/>
+      <path d="M32 8V22M32 42V56M8 32H22M42 32H56" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="3" fill="#F5C542"/>
+    </svg>`,
+    noMedia: true,
+    maxSelect: 5,
+    title: "CS'er года",
+    multi: true,
+    desc: 'Лучший игрок в CS2 (можна выбрать несколько кандидатов)',
+    candidates: ALL_CANDIDATES
   },
   {
-    id: 'nom_4', emoji: '🎤', title: 'Номинация 4', desc: 'Описание номинации',
+    id: 'best_moment',
+    emoji: '🎬',
+    title: 'Лучший момент года',
+    desc: 'Тот самый клип или ситуация, которую пересматривали всем сервером.',
     candidates: [
-      { name: 'Дмитрий(sunrise)', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Володя(просто вова)', moment: 'Описание момента 2', type: 'video', media: '' },
-      { name: 'Никита(ultra jew)', moment: 'Описание момента 3', type: 'image', media: '' },
-      { name: 'Катя(marcihaze)', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
-  },
-  {
-    id: 'nom_5', emoji: '🔥', title: 'Номинация 5', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
+      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'video', media: 'vid/' },
+      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'video', media: 'vid/taras_dinasty.mp4' },
       { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
+      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/санстрайк.mp4' },
+      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/ладно_я.mp4' },
+      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/санстрайк.mp4' },
+    ]
+  },
+  {
+    id: 'gif_of_year',
+    emoji: '🎞️',
+    title: 'Гифка года',
+    desc: 'Главный спам-шедевр, который идеально описывает всё происходящее в чате.',
+    candidates: [
+      { name: 'Кандидат 1', moment: 'Единственый медведь который победил Богенбая', type: 'image', media: 'vid/bear.gif' },
+      { name: 'Кандидат 2', moment: 'Кот', type: 'image', media: 'vid/cat.gif' },
+      { name: 'Кандидат 3', moment: '💀', type: 'image', media: 'img/ansar.png' },
+      { name: 'Кандидат 4', moment: 'Просто хорошая гифка', type: 'image', media: 'img/zatyag.png' },
+    ]
+  },
+  {
+    id: 'match_of_year',
+    emoji: '⚔️',
+    title: 'Катка года',
+    desc: 'Самая потная, смешная или легендарная игра этого года.',
+    candidates: [
+      { name: 'Тарас(sssauce)', moment: 'Описание катки 1', type: 'video', media: '' },
+      { name: 'Максим(eclipse)', moment: 'Максим руинит на лионе', type: 'image', media: 'img/maks_lion.jpg' },
+      { name: 'Максим', moment: 'Максим руинит на лионе(опять)', type: 'image', media: 'img/maks_lion2.jpg' },
+      { name: 'Тарас(sssauce)', moment: 'Описание катки 4', type: 'image', media: '' },
+    ]
+  },
+  {
+    id: 'game_of_year',
+    emoji: '🎮',
+    title: 'Игра года',
+    desc: 'Главная игра, в которой весь сервер сжёг больше всего времени и нервов.',
+    coverMedia: true,
+    candidates: [
+      { name: 'Dota 2', moment: 'Просто пиздец', type: 'image', media: 'img/DOTA2.png' },
+      { name: 'CS2', moment: 'Дым, флешки и раунды на характере', type: 'image', media: 'img/CS2.png' },
+      { name: 'PEAK', moment: 'Восхождения, падения и предательства', type: 'image', media: 'img/PEAK.png' },
+      { name: "PUBG", moment: 'Бесконечные поиски укрытия и последний выживший', type: 'image', media: 'img/PUBG.png' },
+    ]
+  },
+  {
+    id: 'dima_of_year',
+    emoji: '🎮',
+    title: 'Дима года',
+    coverMedia: true,
+    desc: 'У нас много Дим, но только один из них заслуживает звание «Дима года».',
+    candidates: [
+      { name: 'Дима(dimavix)', moment: '', type: 'image', media: 'img/dimavix.webp' },
+      { name: 'Дмитрий(sunrise)', moment: '', type: 'image', media: 'img/dmitriy.webp' },
+      { name: 'Дима(sandro)', moment: '', type: 'image', media: 'img/sandro.webp' },
+      { name: "Тарас(sssauce)", moment: '', type: 'image', media: 'img/taras.jfif' },
+    ]
+  },
+  {
+    id: 'pidor_of_year', 
+    emoji: '🔥', 
+    title: 'Пидор года', desc: 'Пидорас года, это не просто человек это настоящий пидор.',
+    coverMedia: true,
+    candidates: [
+      { name: 'Тарас(sssauce)', moment: '', type: 'image', media: 'img/taras.jfif' },
+      { name: 'Богенбай(Soretta)', moment: '', type: 'image', media: 'img/bog.png' },
+      { name: 'Максим(eclipse)', moment: '', type: 'image', media: 'img/maks.jpg' },
+      { name: 'Адель(jnsixd)', moment: '', type: 'image', media: 'img/жекажирный.png' },
+    ]
+  },
+  {
+    id: 'tournament_of_year',
+    emoji: '🏆',
+    title: 'Турнир года',
+    desc: 'Самый зрелищный, напряжённый и легендарный турнир, который запомнился всем.(НИ ОДИН ТУРНИР НЕ БЫЛ СЫГРАН)',
+    candidates: [
+      { name: 'Турнир по CS2', moment: 'Описание турнира 1', type: 'image', media: 'img/cs2_tournament.png' },
+      { name: 'Турнир по DEADLOCK', moment: 'Описание турнира 2', type: 'image', media: 'img/дедлок_турнир.png' },
+      { name: 'Турнир по DOTA 2', moment: 'Описание турнира 3', type: 'image', media: 'img/dota2_tournament.png' },
+      { name: 'Турнир по CS2(ANSAR CUP)', moment: 'Описание турнира 4', type: 'image', media: 'img/ansar_cup_tournament.png' },
+    ]
+  },
+    {
+    id: 'rookie_of_year',
+    emoji: '🌱',
+    title: 'Новичок года',
+    desc: 'Человек, который залетел на сервер и сразу стал своим.',
+    coverMedia: true,
+    candidates: [
+      { name: 'Адель(jnsixd)', moment: 'Участник сервера с 28 августа 2026 года', type: 'image', media: 'img/жекажирный.png' },
+      { name: 'Катя(marcihaze)', moment: 'Участница сервера с 29 ноября 2026 года', type: 'image', media: 'img/katya.jpg' },
+      { name: 'Богдан(yuuto999)', moment: 'Участник сервера с 22 июля 2026 года', type: 'image', media: 'img/bogdan.jpg' },
+      { name: 'Максим(eclipse)', moment: 'Участник сервера с 23 сентября 2026 года', type: 'image', media: 'img/maks.jpg' },
+    ]
+  },
+  {
+    id: 'highlight_of_year',
+    emoji: '⚡',
+    title: 'Хайлайт года',
+    desc: 'Тот самый клатч, фраг или момент чистого скилла, который вошёл в историю.',
+    candidates: [
+      { name: 'Кандидат 1', moment: 'Описание хайлайта 1', type: 'video', media: '' },
+      { name: 'Кандидат 2', moment: 'Описание хайлайта 2', type: 'video', media: '' },
+      { name: 'Кандидат 3', moment: 'Описание хайлайта 3', type: 'video', media: '' },
+      { name: 'Кандидат 4', moment: 'Описание хайлайта 4', type: 'video', media: '' },
+    ]
+  },
+  {
+    id: 'driver_of_year',
+    emoji: '🚗',
+    title: 'Водитель года',
+    desc: 'Самый опасный, смешной или виртуозный рулевой за весь 2026 год.',
+    candidates: [
+      { name: 'Адель', moment: 'Описание момента 1', type: 'video', media: 'vid/adel_k.mp4' },
+      { name: 'Адель', moment: 'Описание момента 2', type: 'video', media: 'vid/adel_u.mp4' },
+      { name: 'Максим', moment: 'Описание момента 3', type: 'video', media: 'vid/maks_a.mp4' },
       { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
     ]
   },
   {
-    id: 'nom_6', emoji: '🎨', title: 'Номинация 6', desc: 'Описание номинации',
+    id: 'phrase_of_year',
+    emoji: '🎞️',
+    title: 'Фраза года',
+    desc: 'Самая мемная, смешная или легендарная фраза, которая вошла в историю сервера.',
     candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
+      { name: 'Я в майонезе(Тарас)', moment: 'Я в майонезе', type: 'video', media: 'vid/майонез.mp4' },
+      { name: 'ДАВАААЙ (Ансар)', moment: 'ДАВАААЙ', type: 'video', media: 'vid/ansar_single_draft.mp4' },
+      { name: 'Детишки папа хочет... (Адель)', moment: 'Детишки папа хочет', type: 'video', media: 'vid/детишки.mp4' },
+      { name: 'Я гей (Ансар)', moment: 'Я гей', type: 'video', media: '' },
     ]
   },
-  {
-    id: 'nom_7', emoji: '🎵', title: 'Номинация 7', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
-  },
-  {
-    id: 'nom_8', emoji: '🎬', title: 'Номинация 8', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
-  },
-  {
-    id: 'nom_9', emoji: '🔥', title: 'Номинация 9', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
-  },
-  {
-    id: 'nom_10', emoji: '🔥', title: 'Номинация 10', desc: 'Описание номинации',
-    candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'image', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'image', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
-    ]
-  },
+
 ];
 
 // ===== КОД =====
-const DEMO = true;
+const DEMO = false;
 const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const answers = {};
@@ -527,7 +694,8 @@ function el(tag, className, text) {
 }
 
 function updateProgress() {
-  const done = Object.keys(answers).length, total = NOMINATIONS.length;
+  const done = Object.values(answers).filter(v => Array.isArray(v) ? v.length > 0 : Boolean(v)).length;
+  const total = NOMINATIONS.length;
   $('progressText').textContent = `Заполнено ${done} из ${total} номинаций`;
   $('fill').style.width = `${done / total * 100}%`;
   $('send').disabled = done !== total;
@@ -535,18 +703,20 @@ function updateProgress() {
 
 function renderForm() {
   $('list').replaceChildren(...NOMINATIONS.map(nom => {
-    const card = el('button', 'glass nom');
+    const card = el('button', nom.featured ? 'glass nom featured' : 'glass nom');
     card.type = 'button';
+    const icon = el('span', 'emoji');
+    icon.innerHTML = nom.emoji || '⭐';
     const pick = el('span', 'pick', 'Выбрать кандидата →');
-    card.append(el('span', 'emoji', nom.emoji || '⭐'), el('h2', '', nom.title), el('span', 'muted', nom.desc), pick);
+    card.append(icon, el('h2', '', nom.title), el('span', 'muted', nom.desc), pick);
     card.onclick = () => openNomination(nom, card, pick);
     return card;
   }));
   updateProgress();
 }
 
-function buildMediaBox(cand) {
-  const box = el('div', 'cand-media');
+function buildMediaBox(cand,isCover) {
+  const box = el('div', isCover ? 'cand-media is-cover' : 'cand-media');
   const makePlaceholder = () => {
     const ph = el('div', 'cand-placeholder');
     ph.append(
@@ -585,39 +755,94 @@ function stopAllVideos() {
 }
 
 function openNomination(nom, card, pick) {
-  const choose = name => {
-    answers[nom.id] = name;
-    card.classList.add('done');
-    pick.textContent = `✓ ${name}`;
+  const isMulti = Boolean(nom.multi);
+
+  const syncCard = () => {
+    const val = answers[nom.id];
+    const hasPick = Array.isArray(val) ? val.length > 0 : Boolean(val);
+    card.classList.toggle('done', hasPick);
+    pick.textContent = hasPick
+      ? `✓ ${Array.isArray(val) ? val.join(', ') : val}`
+      : 'Выбрать кандидата →';
     updateProgress();
+  };
+
+  const choose = (name, voteBtn) => {
+    if (isMulti) {
+      const current = Array.isArray(answers[nom.id]) ? [...answers[nom.id]] : [];
+      const idx = current.indexOf(name);
+      const max = nom.maxSelect || 5; // если maxSelect не указан, по умолчанию 5
+
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        if (current.length >= max) {
+          return fail(`В этой номинации можно выбрать максимум ${max} человек.`);
+        }
+        current.push(name);
+      }
+
+      answers[nom.id] = current;
+
+      const isPicked = idx < 0;
+      voteBtn.textContent = isPicked ? `✓ ${name}` : name;
+      voteBtn.setAttribute('aria-pressed', String(isPicked));
+      syncCard();
+      return;
+    }
+
+    answers[nom.id] = name;
+    syncCard();
     stopAllVideos();
     $('modal').close();
   };
 
   $('mTitle').textContent = nom.title;
   $('mDesc').textContent = nom.desc;
+  $('mClose').textContent = isMulti ? 'Готово' : 'Закрыть';
   $('modal').style.setProperty('--spark', getComputedStyle(card).getPropertyValue('--spark'));
 
-  $('mOptions').replaceChildren(...nom.candidates.slice(0, 4).map(cand => {
-    const isPicked = answers[nom.id] === cand.name;
-    const item = el('div', isPicked ? 'cand selected' : 'cand');
-    const body = el('div', 'cand-body');
+  const grid = $('mOptions');
+  grid.classList.toggle('names-only', Boolean(nom.noMedia));
 
-    if (cand.moment) body.append(el('p', 'cand-moment', cand.moment));
+  const isSelected = name => {
+    const val = answers[nom.id];
+    return Array.isArray(val) ? val.includes(name) : val === name;
+  };
 
-    const voteBtn = el('button', 'cand-vote', isPicked ? `✓ ${cand.name}` : cand.name);
-    voteBtn.type = 'button';
-    voteBtn.setAttribute('aria-pressed', String(isPicked));
-    voteBtn.onclick = () => choose(cand.name);
-    body.append(voteBtn);
+  if (nom.noMedia) {
+    grid.replaceChildren(...nom.candidates.map(cand => {
+      const name = typeof cand === 'string' ? cand : cand.name;
+      const isPicked = isSelected(name);
+      const voteBtn = el('button', 'cand-vote', isPicked ? `✓ ${name}` : name);
+      voteBtn.type = 'button';
+      voteBtn.setAttribute('aria-pressed', String(isPicked));
+      voteBtn.onclick = () => choose(name, voteBtn);
+      return voteBtn;
+    }));
+  } else {
+    grid.replaceChildren(...nom.candidates.map(cand => {
+      const isPicked = isSelected(cand.name);
+      const item = el('div', isPicked ? 'cand selected' : 'cand');
+      const body = el('div', 'cand-body');
 
-    item.append(buildMediaBox(cand), body);
-    return item;
-  }));
+      if (cand.moment) body.append(el('p', 'cand-moment', cand.moment));
+
+      const voteBtn = el('button', 'cand-vote', isPicked ? `✓ ${cand.name}` : cand.name);
+      voteBtn.type = 'button';
+      voteBtn.setAttribute('aria-pressed', String(isPicked));
+      voteBtn.onclick = () => choose(cand.name, voteBtn);
+      body.append(voteBtn);
+
+      item.append(buildMediaBox(cand, nom.coverMedia), body);
+      return item;
+    }));
+  }
 
   $('modal').showModal();
   raiseCursor();
 }
+
 
 const closeModal = () => { stopAllVideos(); $('modal').close(); };
 $('mClose').onclick = closeModal;
