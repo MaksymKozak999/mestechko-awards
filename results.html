@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги Премии Местечка 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111114;
+  --dot:rgba(255,255,255,.045);
+  --card:#1a1a21;
+  --line:rgba(255,255,255,.12);
+  --text:#ececf1;
+  --muted:#9898a6;
+  --blurple:#5865F2;
+  --gold:#F5C542;
+  --pink:#ff6fb5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{
+  background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/24px 24px;
+  color:var(--text);
+  font:400 16px/1.5 Inter,system-ui,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.center{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px 20px;
+  gap:20px;
+}
+.dropzone{
+  width:min(560px,100%);
+  padding:42px 28px;
+  border:2px dashed var(--line);
+  border-radius:16px;
+  background:var(--card);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  transition:border-color .15s,background .15s;
+}
+.dropzone.drag{border-color:var(--gold);background:#22222c}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px 26px;border-radius:12px;
+  background:var(--blurple);color:#fff;font-weight:600;
+  transition:transform .12s,opacity .15s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#1d1b3a}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--text)}
+.muted{color:var(--muted)}
+textarea{
+  width:min(560px,100%);height:96px;
+  background:#15151a;border:1.5px solid var(--line);
+  border-radius:10px;padding:10px 12px;color:var(--text);
+  font:13px/1.4 monospace;resize:vertical;
+}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 24px;border-bottom:1px solid var(--line);
+  background:rgba(17,17,20,.85);backdrop-filter:blur(10px);
+}
+header .meta{font-size:.9rem;color:var(--muted)}
+main{
+  flex:1;
+  width:min(920px,100%);
+  margin:0 auto;
+  padding:36px 20px 48px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+.slide-head{text-align:center;display:flex;flex-direction:column;gap:8px}
+.slide-head .step{font-size:.85rem;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.slide-head h2{font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:800}
+
+.rows{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.row{
+  position:relative;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px;
+  overflow:hidden;
+  transition:border-color .35s,transform .35s,opacity .35s;
+}
+.row.hidden-result .row-name{filter:blur(9px);user-select:none}
+.row.hidden-result .row-count{opacity:0}
+.row.winner{
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold),0 10px 30px rgba(245,197,66,.16);
+  transform:scale(1.02);
+}
+.row-bar{
+  position:absolute;inset:0 auto 0 0;width:0;
+  background:rgba(255,255,255,.06);
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.row.winner .row-bar{background:rgba(245,197,66,.16)}
+.row-content{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.row-left{display:flex;align-items:center;gap:12px;min-width:0}
+.row-rank{
+  width:28px;height:28px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;background:rgba(255,255,255,.08);flex-shrink:0;
+}
+.row.winner .row-rank{background:var(--gold);color:#1d1b3a}
+.row-name{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere;transition:filter .45s}
+.row-count{font-weight:600;font-size:.95rem;color:var(--muted);white-space:nowrap;transition:opacity .35s}
+.row.winner .row-count{color:var(--gold)}
+
+.controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;
+  margin-top:auto;padding-top:12px;
+}
+.hint{text-align:center;font-size:.8rem;color:var(--muted)}
+
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.sum-card{
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;
+}
+.sum-card .s-nom{font-size:.8rem;color:var(--muted)}
+.sum-card .s-win{font-weight:700;font-size:1rem;color:var(--gold)}
+.sum-card .s-votes{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section id="loader" class="center">
+  <h1>Итоги Премии 2026</h1>
+  <p class="muted" style="max-width:48ch">Экспортируй таблицу <b>votes</b> из Supabase (Export → JSON или CSV) и загрузи файл сюда.</p>
+  <div class="dropzone" id="dropzone">
+    <div style="font-size:2rem">📦</div>
+    <p>Перетащи <b>votes.json</b> сюда</p>
+    <input type="file" id="fileInput" accept=".json" hidden>
+    <button class="btn" id="pickFile">Выбрать JSON-файл</button>
+  </div>
+  <p class="muted" style="font-size:.85rem">или вставь JSON вручную:</p>
+  <textarea id="jsonText" placeholder='[{"user_id":"...","answers":{"mestechko_king":"..."}}]'></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button class="btn ghost" id="loadText">Загрузить из текста</button>
+    <button class="btn ghost" id="loadDemo">Демо-данные</button>
+  </div>
+</section>
+
+<section id="stage" hidden style="display:flex;flex-direction:column;min-height:100vh">
+  <header>
+    <div style="font-weight:700">Премия Местечка 2026</div>
+    <div class="meta" id="voterCount"></div>
+    <button class="btn ghost" style="padding:8px 14px;font-size:.85rem" id="toggleSummary">Общая таблица</button>
+  </header>
+
+  <main id="slideView">
+    <div class="slide-head">
+      <div class="step" id="stepText"></div>
+      <h2 id="nomTitle"></h2>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="controls">
+      <button class="btn ghost" id="prevBtn">← Назад</button>
+      <button class="btn gold" id="revealBtn">Раскрыть победителя</button>
+      <button class="btn ghost" id="nextBtn">Далее →</button>
+    </div>
+    <p class="hint">Клавиши: Пробел — раскрыть, ← / → — переключить номинацию</p>
+  </main>
+
+  <main id="summaryView" hidden>
+    <div class="slide-head"><h2>Все победители</h2></div>
+    <div class="summary-grid" id="summaryGrid"></div>
+  </main>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const NOM_TITLES = {
+  mestechko_king: 'Mestechko King',
+  mestechko_queen: 'Mestechko Queen',
+  doter_of_year: 'Дотер года',
+  cser_of_year: "CS'er года",
+  best_moment: 'Лучший момент года',
+  gif_of_year: 'Гифка года',
+  match_of_year: 'Катка года',
+  game_of_year: 'Игра года',
+  dima_of_year: 'Дима года',
+  pidor_of_year: 'Пидор года',
+  tournament_of_year: 'Турнир года',
+  rookie_of_year: 'Новичок года',
+  highlight_of_year: 'Хайлайт года',
+  driver_of_year: 'Водитель года',
+  phrase_of_year: 'Фраза года',
+};
+
+const $ = id => document.getElementById(id);
+let results = [];
+let idx = 0;
+const revealed = new Set();
+
+function parseVotes(rawRows) {
+  const counts = {};
+  let totalVoters = rawRows.length;
+
+  // Если это готовый результат SQL-запроса ({ nomination, candidate, votes })
+  if (rawRows.length > 0 && 'nomination' in rawRows[0] && 'candidate' in rawRows[0]) {
+    let maxVotesInSingleNom = 0;
+    rawRows.forEach(row => {
+      const nomId = row.nomination;
+      const name = row.candidate;
+      const v = Number(row.votes) || 0;
+      if (!counts[nomId]) counts[nomId] = {};
+      counts[nomId][name] = (counts[nomId][name] || 0) + v;
+    });
+    // Для SQL-формата общее число голосующих считаем по макс. сумме в одиночной номинации
+    Object.values(counts).forEach(map => {
+      const sum = Object.values(map).reduce((a, b) => a + b, 0);
+      if (sum > maxVotesInSingleNom) maxVotesInSingleNom = sum;
+    });
+    totalVoters = maxVotesInSingleNom;
+    $('voterCount').textContent = `Загружен SQL-отчёт`;
+  } else {
+    // Если это сырой экспорт таблицы votes ({ answers: ... })
+    rawRows.forEach(row => {
+      const ans = typeof row.answers === 'string' ? JSON.parse(row.answers) : (row.answers || {});
+      for (const [nomId, val] of Object.entries(ans)) {
+        if (!counts[nomId]) counts[nomId] = {};
+        const picks = Array.isArray(val) ? val : [val];
+        picks.forEach(name => {
+          if (!name) return;
+          counts[nomId][name] = (counts[nomId][name] || 0) + 1;
+        });
+      }
+    });
+    $('voterCount').textContent = `Всего голосов: ${totalVoters}`;
+  }
+
+  const order = Object.keys(NOM_TITLES);
+  const keys = Object.keys(counts).sort((a, b) => {
+    const ia = order.indexOf(a), ib = order.indexOf(b);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+
+  results = keys.map(id => {
+    const entries = Object.entries(counts[id])
+      .map(([name, votes]) => ({ name, votes }))
+      .sort((a, b) => b.votes - a.votes);
+    const total = entries.reduce((s, e) => s + e.votes, 0);
+    return { id, title: NOM_TITLES[id] || id, entries, total };
+  });
+
+  $('loader').hidden = true;
+  $('stage').hidden = false;
+  idx = 0;
+  revealed.clear();
+  renderSlide();
+  renderSummary();
+}
+
+
+function renderSlide() {
+  const nom = results[idx];
+  if (!nom) return;
+  const isRev = revealed.has(nom.id);
+  const maxVotes = nom.entries[0]?.votes || 1;
+
+  $('stepText').textContent = `Номинация ${idx + 1} из ${results.length}`;
+  $('nomTitle').textContent = nom.title;
+  $('prevBtn').disabled = idx === 0;
+  $('nextBtn').disabled = idx === results.length - 1;
+  $('revealBtn').textContent = isRev ? 'Скрыть' : 'Раскрыть победителя';
+
+  const top = nom.entries.slice(0, 6);
+  $('rows').replaceChildren(...top.map((e, i) => {
+    const row = document.createElement('div');
+    const isWinner = isRev && e.votes === maxVotes;
+    row.className = 'row' + (isRev ? '' : ' hidden-result') + (isWinner ? ' winner' : '');
+
+    const bar = document.createElement('div');
+    bar.className = 'row-bar';
+    bar.style.width = isRev ? `${(e.votes / maxVotes) * 100}%` : '0%';
+
+    const content = document.createElement('div');
+    content.className = 'row-content';
+    const pct = nom.total ? Math.round((e.votes / nom.total) * 100) : 0;
+
+    content.innerHTML = `
+      <div class="row-left">
+        <span class="row-rank">${isRev ? i + 1 : '?'}</span>
+        <span class="row-name"></span>
+      </div>
+      <span class="row-count">${e.votes} гол. (${pct}%)</span>
+    `;
+    content.querySelector('.row-name').textContent = e.name;
+
+    row.append(bar, content);
+    return row;
+  }));
+}
+
+function renderSummary() {
+  $('summaryGrid').replaceChildren(...results.map(nom => {
+    const win = nom.entries[0];
+    const card = document.createElement('div');
+    card.className = 'sum-card';
+    card.innerHTML = `
+      <div class="s-nom"></div>
+      <div class="s-win"></div>
+      <div class="s-votes"></div>
+    `;
+    card.querySelector('.s-nom').textContent = nom.title;
+    card.querySelector('.s-win').textContent = win ? `👑 ${win.name}` : '—';
+    card.querySelector('.s-votes').textContent = win ? `${win.votes} из ${nom.total} гол.` : '';
+    return card;
+  }));
+}
+
+function toggleReveal() {
+  const nom = results[idx];
+  if (!nom) return;
+  if (revealed.has(nom.id)) {
+    revealed.delete(nom.id);
+  } else {
+    revealed.add(nom.id);
+    if (window.confetti) {
+      confetti({ particleCount: 95, spread: 75, origin: { y: .65 }, colors: ['#F5C542', '#5865F2', '#ffffff'] });
+    }
+  }
+  renderSlide();
+}
+
+$('revealBtn').onclick = toggleReveal;
+$('prevBtn').onclick = () => { if (idx > 0) { idx--; renderSlide(); } };
+$('nextBtn').onclick = () => { if (idx < results.length - 1) { idx++; renderSlide(); } };
+$('toggleSummary').onclick = () => {
+  const showSum = $('summaryView').hidden;
+  $('summaryView').hidden = !showSum;
+  $('slideView').hidden = showSum;
+  $('toggleSummary').textContent = showSum ? 'К презентации' : 'Общая таблица';
+};
+
+document.addEventListener('keydown', e => {
+  if ($('stage').hidden || !$('summaryView').hidden) return;
+  if (e.code === 'Space') { e.preventDefault(); toggleReveal(); }
+  if (e.code === 'ArrowRight' && idx < results.length - 1) { idx++; renderSlide(); }
+  if (e.code === 'ArrowLeft' && idx > 0) { idx--; renderSlide(); }
+});
+
+// Загрузка файла / текста / демо
+$('pickFile').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(t => parseVotes(JSON.parse(t))).catch(() => alert('Не удалось прочитать JSON'));
+};
+
+const dz = $('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f) f.text().then(t => parseVotes(JSON.parse(t))).catch(() => alert('Не удалось прочитать JSON'));
+});
+
+$('loadText').onclick = () => {
+  try { parseVotes(JSON.parse($('jsonText').value)); }
+  catch { alert('Проверь формат JSON'); }
+};
+
+$('loadDemo').onclick = () => {
+  parseVotes([
+    { answers: { mestechko_king: 'Ансар(Answere)', doter_of_year: ['Олег(ol3garh)', 'Максим(eclipse)'], game_of_year: 'Dota 2' } },
+    { answers: { mestechko_king: 'Ансар(Answere)', doter_of_year: ['Данила(painz000r)', 'Олег(ol3garh)'], game_of_year: 'CS2' } },
+    { answers: { mestechko_king: 'Саня(gnomqt)', doter_of_year: ['Олег(ol3garh)'], game_of_year: 'Dota 2' } },
+    { answers: { mestechko_king: 'Ансар(Answere)', doter_of_year: ['Дима(dimavix)', 'Максим(eclipse)'], game_of_year: 'Dota 2' } },
+  ]);
+};
+</script>
+</body>
+</html>
