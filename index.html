@@ -395,15 +395,15 @@ const AWARD_NAME = 'Премия сервера Местечка';
 const CEREMONY = 'Церемония: 30 декабря в 20:00, войс «Церемония»';
 
 const ALL_CANDIDATES = [
-  'Саня(gnomqt)', 'Ансар(Answere)', 'Адель(jnsixd)', 'Максим(eclipse)', 'Богенбай(soretta)',
-  'Леха(lilniga)', 'Богдан(yuuto999)', 'Дима(dimavix)', 'Дмитрий(sunrise)','Тарас(sssauce)','Артем(engelkannweinen)',
-  'Володя(просто вова)', 'Олег(ol3garh)', 'Дима(sandro)', 'Никита(ultra jew)', 'Данила(painz000r)', 'Катя(marcihaze)'
+  'Саня', 'Ансар', 'Адель', 'Максим', 'Богенбай',
+  'Леха', 'Богдан', 'Дима', 'Дмитрий','Тарас','Артем',
+  'Володя', 'Олег', 'Дима', 'Никита', 'Данила', 'Катя'
 ];
 
 const ALL_CANDIDATES_KING = [
-  'Саня(gnomqt)', 'Ансар(Answere)', 'Адель(jnsixd)', 'Максим(eclipse)', 'Богенбай(soretta)',
-  'Леха(lilniga)', 'Богдан(yuuto999)', 'Дима(dimavix)', 'Дмитрий(sunrise)','Артем(engelkannweinen)',
-  'Володя(просто вова)', 'Олег(ol3garh)', 'Дима(sandro)', 'Никита(ultra jew)', 'Данила(painz000r)'
+  'Саня', 'Ансар', 'Адель', 'Максим', 'Богенбай',
+  'Леха', 'Богдан', 'Дима', 'Дмитрий','Артем',
+  'Володя', 'Олег', 'Дима', 'Никита', 'Данила', 'Катя'
 ];
 
 const NOMINATIONS = [
@@ -424,10 +424,10 @@ const NOMINATIONS = [
     featured: true,
     coverMedia: true,
     candidates: [
-      { name: 'Богдан(yuuto999)', moment: 'Описание момента 1', type: 'image', media: 'img/bogdan.jpg' },
-      { name: 'Катя(marcihaze)', moment: 'Описание момента 2', type: 'image', media: 'img/katya.jpg'},
-      { name: 'Саня(gnomqt)', moment: 'Описание момента 3', type: 'image', media: 'img/sanya.jpg'},
-      { name: 'Тарас(sssauce)', moment: 'Описание момента 4', type: 'image', media: 'img/taras.jfif'},
+      { name: 'Богдан', moment: 'Описание момента 1', type: 'image', media: 'img/bogdan.jpg' },
+      { name: 'Катя', moment: 'Описание момента 2', type: 'image', media: 'img/katya.jpg'},
+      { name: 'Саня', moment: 'Описание момента 3', type: 'image', media: 'img/sanya.jpg'},
+      { name: 'Тарас', moment: 'Описание момента 4', type: 'image', media: 'img/taras.jfif'},
     ]
   },
   {
@@ -466,12 +466,12 @@ const NOMINATIONS = [
     title: 'Лучший момент года',
     desc: 'Тот самый клип или ситуация, которую пересматривали всем сервером.',
     candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'video', media: 'vid/' },
+      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'video', media: 'vid/ладно_я.mp4' },
       { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'video', media: 'vid/taras_dinasty.mp4' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/санстрайк.mp4' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/ладно_я.mp4' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: 'vid/санстрайк.mp4' },
+      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: 'vid/санстрайк.mp4' },
+      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
+      { name: 'Кандидат 5', moment: 'Описание момента 5', type: 'video', media: '' },
+      { name: 'Кандидат 6', moment: 'Описание момента 6', type: 'video', media: '' },
     ]
   },
   {
@@ -492,10 +492,10 @@ const NOMINATIONS = [
     title: 'Катка года',
     desc: 'Самая потная, смешная или легендарная игра этого года.',
     candidates: [
-      { name: 'Тарас(sssauce)', moment: 'Описание катки 1', type: 'video', media: '' },
-      { name: 'Максим(eclipse)', moment: 'Максим руинит на лионе', type: 'image', media: 'img/maks_lion.jpg' },
+      { name: 'Тарас', moment: 'Описание катки 1', type: 'video', media: '' },
+      { name: 'Максим', moment: 'Максим руинит на лионе', type: 'image', media: 'img/maks_lion.jpg' },
       { name: 'Максим', moment: 'Максим руинит на лионе(опять)', type: 'image', media: 'img/maks_lion2.jpg' },
-      { name: 'Тарас(sssauce)', moment: 'Описание катки 4', type: 'image', media: '' },
+      { name: 'Тарас', moment: 'Описание катки 4', type: 'image', media: '' },
     ]
   },
   {
@@ -518,10 +518,10 @@ const NOMINATIONS = [
     coverMedia: true,
     desc: 'У нас много Дим, но только один из них заслуживает звание «Дима года».',
     candidates: [
-      { name: 'Дима(dimavix)', moment: '', type: 'image', media: 'img/dimavix.webp' },
-      { name: 'Дмитрий(sunrise)', moment: '', type: 'image', media: 'img/dmitriy.webp' },
-      { name: 'Дима(sandro)', moment: '', type: 'image', media: 'img/sandro.webp' },
-      { name: "Тарас(sssauce)", moment: '', type: 'image', media: 'img/taras.jfif' },
+      { name: 'Дима', moment: '', type: 'image', media: 'img/dimavix.webp' },
+      { name: 'Дмитрий', moment: '', type: 'image', media: 'img/dmitriy.webp' },
+      { name: 'Дима', moment: '', type: 'image', media: 'img/sandro.webp' },
+      { name: "Тарас", moment: '', type: 'image', media: 'img/taras.jfif' },
     ]
   },
   {
@@ -530,10 +530,10 @@ const NOMINATIONS = [
     title: 'Пидор года', desc: 'Пидорас года, это не просто человек это настоящий пидор.',
     coverMedia: true,
     candidates: [
-      { name: 'Тарас(sssauce)', moment: '', type: 'image', media: 'img/taras.jfif' },
-      { name: 'Богенбай(Soretta)', moment: '', type: 'image', media: 'img/bog.png' },
-      { name: 'Максим(eclipse)', moment: '', type: 'image', media: 'img/maks.jpg' },
-      { name: 'Адель(jnsixd)', moment: '', type: 'image', media: 'img/жекажирный.png' },
+      { name: 'Тарас', moment: '', type: 'image', media: 'img/taras.jfif' },
+      { name: 'Богенбай', moment: '', type: 'image', media: 'img/bog.png' },
+      { name: 'Максим', moment: '', type: 'image', media: 'img/maks.jpg' },
+      { name: 'Адель', moment: '', type: 'image', media: 'img/жекажирный.png' },
     ]
   },
   {
@@ -548,6 +548,19 @@ const NOMINATIONS = [
       { name: 'Турнир по CS2(ANSAR CUP)', moment: 'Описание турнира 4', type: 'image', media: 'img/ansar_cup_tournament.png' },
     ]
   },
+  {
+    id: 'track_of_year',
+    emoji: '🎵',
+    title: 'Исполнитель года',
+    desc: 'ХУДШАЯ НОМИНАЦИЯ',
+    coverMedia: true,
+    candidates: [
+      { name: 'Максим', moment: 'ЛУЧШЕ НЕ СЛУШАЙТЕ ЭТОТ ТРЕК, ОН ВАС УБЬЁТ.', type: 'video', media: 'vid/track1.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/taras.mp4' },
+      { name: 'Саня', moment: '', type: 'video', media: 'vid/sanya.mp4' },
+      { name: 'Данила', moment: '', type: 'video', media: 'vid/danila.mp4' },
+    ]
+  },
     {
     id: 'rookie_of_year',
     emoji: '🌱',
@@ -555,10 +568,10 @@ const NOMINATIONS = [
     desc: 'Человек, который залетел на сервер и сразу стал своим.',
     coverMedia: true,
     candidates: [
-      { name: 'Адель(jnsixd)', moment: 'Участник сервера с 28 августа 2026 года', type: 'image', media: 'img/жекажирный.png' },
-      { name: 'Катя(marcihaze)', moment: 'Участница сервера с 29 ноября 2026 года', type: 'image', media: 'img/katya.jpg' },
-      { name: 'Богдан(yuuto999)', moment: 'Участник сервера с 22 июля 2026 года', type: 'image', media: 'img/bogdan.jpg' },
-      { name: 'Максим(eclipse)', moment: 'Участник сервера с 23 сентября 2026 года', type: 'image', media: 'img/maks.jpg' },
+      { name: 'Адель', moment: 'Участник сервера с 28 августа 2026 года', type: 'image', media: 'img/жекажирный.png' },
+      { name: 'Катя', moment: 'Участница сервера с 29 ноября 2026 года', type: 'image', media: 'img/katya.jpg' },
+      { name: 'Богдан', moment: 'Участник сервера с 22 июля 2026 года', type: 'image', media: 'img/bogdan.jpg' },
+      { name: 'Максим', moment: 'Участник сервера с 23 сентября 2026 года', type: 'image', media: 'img/maks.jpg' },
     ]
   },
   {
@@ -577,7 +590,7 @@ const NOMINATIONS = [
     id: 'driver_of_year',
     emoji: '🚗',
     title: 'Водитель года',
-    desc: 'Самый опасный, смешной или виртуозный рулевой за весь 2026 год.',
+    desc: 'Этому парню НЕ доверяют руль, но он всё равно рулит.',
     candidates: [
       { name: 'Адель', moment: 'Описание момента 1', type: 'video', media: 'vid/adel_k.mp4' },
       { name: 'Адель', moment: 'Описание момента 2', type: 'video', media: 'vid/adel_u.mp4' },
@@ -591,17 +604,17 @@ const NOMINATIONS = [
     title: 'Фраза года',
     desc: 'Самая мемная, смешная или легендарная фраза, которая вошла в историю сервера.',
     candidates: [
-      { name: 'Я в майонезе(Тарас)', moment: 'Я в майонезе', type: 'video', media: 'vid/майонез.mp4' },
-      { name: 'ДАВАААЙ (Ансар)', moment: 'ДАВАААЙ', type: 'video', media: 'vid/ansar_single_draft.mp4' },
-      { name: 'Детишки папа хочет... (Адель)', moment: 'Детишки папа хочет', type: 'video', media: 'vid/детишки.mp4' },
-      { name: 'Я гей (Ансар)', moment: 'Я гей', type: 'video', media: '' },
+      { name: 'Тарас', moment: 'Я в майонезе', type: 'video', media: 'vid/майонез.mp4' },
+      { name: 'Ансар', moment: 'ДАВАААЙ', type: 'video', media: 'vid/ansar_single_draft.mp4' },
+      { name: 'Адель', moment: 'Детишки папа хочет', type: 'video', media: 'vid/детишки.mp4' },
+      { name: 'Тарас', moment: 'Хохлы 200', type: 'video', media: 'vid/hohl200.mp4' },
     ]
   },
 
 ];
 
 // ===== КОД =====
-const DEMO = false;
+const DEMO = true;
 const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const answers = {};
