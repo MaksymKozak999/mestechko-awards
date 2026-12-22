@@ -635,7 +635,7 @@ const NOMINATIONS = [
 ];
 
 // ===== КОД =====
-const DEMO = true;
+const DEMO = false;
 const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const answers = {};
