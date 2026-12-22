@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ===== Уникальный дизайн каждой номинации ===== */
+.nom{position:relative;overflow:hidden;isolation:isolate;color:var(--text)}
+.nom::before,.nom::after{position:absolute;z-index:-1;pointer-events:none}
+.nom.n-mestechko_king{background:radial-gradient(circle at 85% 50%,#6b4a00,#1c1405 65%);--text:#ffe9a8;--muted:#d9c68f;--picked-text:#ffd34d;--line:color-mix(in srgb,#ffe9a8 25%,transparent);--spark:#ffd34d;border:3px double #f5c542;}
+.nom.n-mestechko_king::before{content:"";inset:8px;border:1px solid #f5c54266;border-radius:10px}
+.nom.n-mestechko_king::after{content:"♛";right:5%;top:-10px;font-size:11rem;color:#f5c54240}
+.nom.n-mestechko_queen{background:linear-gradient(120deg,#4a0f3d,#8c1d63);--text:#ffe6f4;--muted:#f3bcda;--picked-text:#ffb3dc;--line:color-mix(in srgb,#ffe6f4 25%,transparent);--spark:#ffb3dc;border:3px double #ffb3dc;}
+.nom.n-mestechko_queen::before{content:"";left:0;right:0;bottom:0;height:12px;background:radial-gradient(circle,#fff 4px,#ffb3dc 5px,transparent 6px) 0 0/18px 12px}
+.nom.n-mestechko_queen::after{content:"♕ ✧";right:4%;top:0;font-size:8rem;color:#ffffff33}
+.nom.n-doter_of_year{background:linear-gradient(135deg,#2a0a08,#5e1812);--text:#ffe3d6;--muted:#d9a99a;--picked-text:#ff7a59;--line:color-mix(in srgb,#ffe3d6 25%,transparent);--spark:#ff7a59;border-color:#c23b22;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));}
+.nom.n-doter_of_year::before{content:"";width:200%;height:26px;left:-50%;top:48%;background:#ff4d2e1f;transform:rotate(-38deg)}
+.nom.n-cser_of_year{background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 24px),#232a1c;--text:#f1f0e4;--muted:#b5bca2;--picked-text:#f5b83d;--line:color-mix(in srgb,#f1f0e4 25%,transparent);--spark:#f5b83d;border-radius:4px;border-color:#f5b83d;}
+.nom.n-cser_of_year::before{content:"";width:150px;height:150px;right:-30px;top:-30px;border:2px solid #f5b83d55;border-radius:50%;background:linear-gradient(#f5b83d55 0 0) center/100% 2px no-repeat,linear-gradient(#f5b83d55 0 0) center/2px 100% no-repeat}
+.nom.n-best_moment{background:#17171c;--text:#fff;--muted:#bdbdc8;--picked-text:#ffd84d;--line:color-mix(in srgb,#fff 25%,transparent);--spark:#ffd84d;padding-top:50px;border-color:#000;}
+.nom.n-best_moment::before{content:"";top:0;left:0;right:0;height:26px;background:repeating-linear-gradient(115deg,#fff 0 22px,#111 22px 44px)}
+.nom.n-best_moment::after{content:"● REC";right:16px;top:38px;color:#ff4545;font-weight:600;z-index:0}
+.nom.n-gif_of_year{background:conic-gradient(from 45deg,#ff9de2,#a5f3ff,#fff59d,#c4b5fd,#ff9de2);--text:#1d1b3a;--muted:#2f2c55;--picked-text:#5b21b6;--line:color-mix(in srgb,#1d1b3a 25%,transparent);--spark:#5b21b6;border-style:dashed;border-width:3px;border-radius:30px;}
+.nom.n-gif_of_year::after{content:"GIF";right:-6px;top:4px;font:800 4.5rem Unbounded,sans-serif;color:#fff9;transform:rotate(12deg)}
+.nom.n-match_of_year{background:linear-gradient(110deg,#12356b 0 49.5%,#fff 49.5% 50.5%,#7a1420 50.5%);--text:#fff;--muted:#e4e6f5;--picked-text:#ffe066;--line:color-mix(in srgb,#fff 25%,transparent);--spark:#ffe066;border-radius:6px;text-shadow:0 1px 4px #000;}
+.nom.n-match_of_year::after{content:"VS";right:14px;top:14px;font:800 3rem Unbounded,sans-serif;color:#fff6;transform:skew(-12deg)}
+.nom.n-game_of_year{background:#140f2e;--text:#e9fbff;--muted:#a9b8e0;--picked-text:#4dffb5;--line:color-mix(in srgb,#e9fbff 25%,transparent);--spark:#4dffb5;border:4px solid #7c5cff;border-radius:0;box-shadow:8px 8px 0 #4dffb5;}
+.nom.n-game_of_year::before{content:"";inset:0;background:repeating-linear-gradient(transparent 0 3px,#ffffff0d 3px 4px)}
+.nom.n-game_of_year::after{content:"INSERT COIN";right:12px;top:18px;font:.6rem 'Press Start 2P',monospace;color:#ff6fb5}
+.nom.n-dima_of_year{background:radial-gradient(#0000000f 1px,transparent 1.5px) 0 0/7px 7px,#f3ecd8;--text:#2a2418;--muted:#665c46;--picked-text:#9c2f1f;--line:color-mix(in srgb,#2a2418 25%,transparent);--spark:#9c2f1f;border-radius:14px;}
+.nom.n-dima_of_year::before{content:"";inset:8px;border:2px solid #9c2f1f66;border-radius:8px}
+.nom.n-dima_of_year::after{content:"HELLO, я Дима";right:-8px;top:22px;padding:4px 14px;background:#d4362b;color:#fff;font-weight:600;font-size:.8rem;transform:rotate(9deg);z-index:0}
+.nom.n-pidor_of_year{background:linear-gradient(0deg,#ff5a1f55,transparent 60%),#1c0d0a;--text:#fff1e6;--muted:#e8b79d;--picked-text:#ffb02e;--line:color-mix(in srgb,#fff1e6 25%,transparent);--spark:#ffb02e;border-color:#ff5a1f;padding-top:42px;}
+.nom.n-pidor_of_year::before{content:"";top:0;left:0;right:0;height:16px;background:repeating-linear-gradient(45deg,#ffcc00 0 14px,#111 14px 28px)}
+.nom.n-pidor_of_year::after{content:"🔥";right:-14px;bottom:30px;font-size:8rem;opacity:.22}
+.nom.n-event_of_year{background:repeating-conic-gradient(from 0deg at 50% 0,#ffffff12 0 8deg,transparent 8deg 18deg),linear-gradient(#1e3a8a,#111b45);--text:#fff;--muted:#c3cdf5;--picked-text:#ffd34d;--line:color-mix(in srgb,#fff 25%,transparent);--spark:#ffd34d;border-color:#ffd34d;border-radius:120px 120px 16px 16px;align-items:center;text-align:center;padding-top:36px;}
+.nom.n-track_of_year{background:radial-gradient(circle at 100% 0,#d1345b 0 30px,#111 31px 36px,#222 37px 40px,#111 41px 48px,#222 49px 52px,#111 53px 64px,#222 65px 68px,#111 69px 100px,transparent 101px),linear-gradient(135deg,#2b1055,#53206b);--text:#f8eaff;--muted:#d3b8e6;--picked-text:#ff8fb1;--line:color-mix(in srgb,#f8eaff 25%,transparent);--spark:#ff8fb1;border-radius:20px 100px 20px 20px;}
+.nom.n-track_of_year::before{content:"";left:0;right:0;bottom:0;height:55px;opacity:.2;background:repeating-linear-gradient(90deg,#ff8fb1 0 6px,transparent 6px 11px);clip-path:polygon(0 70%,10% 30%,20% 60%,30% 10%,40% 55%,50% 25%,60% 70%,70% 0,80% 50%,90% 20%,100% 60%,100% 100%,0 100%)}
+.nom.n-rookie_of_year{background:linear-gradient(160deg,#e9fbd9,#bdebb0);--text:#163a1c;--muted:#3f6243;--picked-text:#1f7a32;--line:color-mix(in srgb,#163a1c 25%,transparent);--spark:#1f7a32;border-color:#2f8f46;border-radius:60px 10px;}
+.nom.n-rookie_of_year::before{content:"";width:190px;height:190px;right:-60px;top:-60px;background:#4fbf5f44;border-radius:0 100% 0 100%}
+.nom.n-rookie_of_year::after{content:"NEW";right:18px;top:18px;background:#1f7a32;color:#fff;border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:600;z-index:0}
+.nom.n-highlight_of_year{background:#0a1430;--text:#eef6ff;--muted:#a9bfe3;--picked-text:#5ee7ff;--line:color-mix(in srgb,#eef6ff 25%,transparent);--spark:#5ee7ff;border-color:#5ee7ff;box-shadow:0 0 22px #5ee7ff66;transform:none;}
+.nom.n-highlight_of_year::before{content:"";right:8px;top:-10px;width:120px;height:230px;background:#5ee7ff33;clip-path:polygon(55% 0,100% 0,62% 40%,90% 40%,10% 100%,38% 52%,12% 52%)}
+.nom.n-driver_of_year{background:#34373f;--text:#fff;--muted:#c9ccd4;--picked-text:#ffd21f;--line:color-mix(in srgb,#fff 25%,transparent);--spark:#ffd21f;border-color:#ffd21f;border-radius:40px 40px 14px 14px;padding-bottom:46px;}
+.nom.n-driver_of_year::before{content:"";left:0;right:0;bottom:0;height:30px;background:linear-gradient(90deg,#ffd21f 55%,transparent 0) 0 50%/46px 5px repeat-x,#17181c}
+.nom.n-driver_of_year::after{content:"⛔";right:18px;top:16px;font-size:3.2rem;opacity:.5;z-index:0}
+.nom.n-phrase_of_year{background:#fffdf6;--text:#1d1b3a;--muted:#565373;--picked-text:#c02672;--line:color-mix(in srgb,#1d1b3a 25%,transparent);--spark:#c02672;border-radius:30px 30px 30px 0;}
+.nom.n-phrase_of_year::after{content:"«»";right:14px;top:-30px;font:800 9rem Georgia,serif;color:#f0468f33}
+.nom.n-highlight_of_last_year{background:radial-gradient(#fff 2px,transparent 3px) 0 0/44px 52px,radial-gradient(#ffffffaa 1px,transparent 2px) 20px 28px/34px 38px,linear-gradient(#4f86bd,#1f466f);--text:#fff;--muted:#e0efff;--picked-text:#fff3a6;--line:color-mix(in srgb,#fff 25%,transparent);--spark:#fff3a6;border-color:#dff3ff;text-shadow:0 1px 3px #0008;}
+.nom.n-highlight_of_last_year::before{content:"";left:-5%;right:-5%;bottom:-26px;height:48px;background:#ffffff40;border-radius:50% 50% 0 0}
+.nom.featured::after{opacity:.9}
+@media (max-width:560px){.nom.n-event_of_year{border-radius:60px 60px 16px 16px}}

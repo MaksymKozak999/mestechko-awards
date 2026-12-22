@@ -155,8 +155,8 @@ main{padding:32px 16px calc(48px + env(safe-area-inset-bottom))}
 /* Более прямоугольное и широкое попап-окно */
 dialog{
   margin:auto;
-  width:min(880px,calc(100% - 28px));
-  max-height:88vh;
+  width:min(1320px,calc(100% - 28px));
+  max-height:92vh;
   overflow-y:auto;
   color:var(--text);
   background:var(--card-bg);
@@ -174,6 +174,13 @@ dialog[open]{animation:pop .28s}
   border:1.5px solid var(--line);background:var(--bg);
   font-size:1.1rem;line-height:1;flex-shrink:0;
   transition:border-color .15s;
+}
+
+dialog.wide{
+  width:min(1320px,calc(100% - 28px));
+}
+dialog.wide .cand-media{
+  aspect-ratio:16 / 9;
 }
 .sheet-close-x:hover{border-color:var(--blurple)}
 
@@ -321,6 +328,7 @@ dialog[open]{animation:pop .28s}
   to{transform:translateX(100%)}
 }
 </style>
+<link rel="stylesheet" href="cards.css">
 </head>
 <body>
 
@@ -424,10 +432,10 @@ const NOMINATIONS = [
     featured: true,
     coverMedia: true,
     candidates: [
-      { name: 'Богдан', moment: 'Описание момента 1', type: 'image', media: 'img/bogdan.jpg' },
-      { name: 'Катя', moment: 'Описание момента 2', type: 'image', media: 'img/katya.jpg'},
-      { name: 'Саня', moment: 'Описание момента 3', type: 'image', media: 'img/sanya.jpg'},
-      { name: 'Тарас', moment: 'Описание момента 4', type: 'image', media: 'img/taras.jfif'},
+      { name: 'Богдан', moment: '', type: 'image', media: 'img/bogdan.jpg' },
+      { name: 'Катя', moment: '', type: 'image', media: 'img/katya.jpg'},
+      { name: 'Саня', moment: '', type: 'image', media: 'img/sanya.jpg'},
+      { name: 'Тарас', moment: '', type: 'image', media: 'img/taras.jfif'},
     ]
   },
   {
@@ -441,7 +449,7 @@ const NOMINATIONS = [
     noMedia: true,
     title: 'Дотер года',
     multi: true,
-    maxSelect: 5,
+    maxSelect: 3,
     desc: 'Лучший игрок в Dota 2 (можна выбрать несколько кандидатов)',
     candidates: ALL_CANDIDATES
   },
@@ -454,7 +462,7 @@ const NOMINATIONS = [
       <circle cx="32" cy="32" r="3" fill="#F5C542"/>
     </svg>`,
     noMedia: true,
-    maxSelect: 5,
+    maxSelect: 3,
     title: "CS'er года",
     multi: true,
     desc: 'Лучший игрок в CS2 (можна выбрать несколько кандидатов)',
@@ -466,12 +474,12 @@ const NOMINATIONS = [
     title: 'Лучший момент года',
     desc: 'Тот самый клип или ситуация, которую пересматривали всем сервером.',
     candidates: [
-      { name: 'Кандидат 1', moment: 'Описание момента 1', type: 'video', media: 'vid/ладно_я.mp4' },
-      { name: 'Кандидат 2', moment: 'Описание момента 2', type: 'video', media: 'vid/taras_dinasty.mp4' },
-      { name: 'Кандидат 3', moment: 'Описание момента 3', type: 'video', media: 'vid/санстрайк.mp4' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
-      { name: 'Кандидат 5', moment: 'Описание момента 5', type: 'video', media: '' },
-      { name: 'Кандидат 6', moment: 'Описание момента 6', type: 'video', media: '' },
+      { name: 'Адель', moment: '', type: 'video', media: 'vid/ладно_я.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/taras_dinasty.mp4' },
+      { name: 'Максим', moment: '', type: 'video', media: 'vid/санстрайк.mp4' },
+      { name: 'Ансар', moment: '', type: 'video', media: 'vid/Ансара застрелили.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/taraspudge.mp4' },
+      
     ]
   },
   {
@@ -492,10 +500,10 @@ const NOMINATIONS = [
     title: 'Катка года',
     desc: 'Самая потная, смешная или легендарная игра этого года.',
     candidates: [
-      { name: 'Тарас', moment: 'Описание катки 1', type: 'video', media: '' },
+      { name: 'Тарас', moment: 'Тарас руинит на бистмастере', type: 'image', media: 'img/тарасбм.jfif' },
       { name: 'Максим', moment: 'Максим руинит на лионе', type: 'image', media: 'img/maks_lion.jpg' },
       { name: 'Максим', moment: 'Максим руинит на лионе(опять)', type: 'image', media: 'img/maks_lion2.jpg' },
-      { name: 'Тарас', moment: 'Описание катки 4', type: 'image', media: '' },
+      { name: 'Тарас', moment: 'Тарас зашел в пати', type: 'image', media: 'img/тарасцм.png' },
     ]
   },
   {
@@ -521,7 +529,7 @@ const NOMINATIONS = [
       { name: 'Дима', moment: '', type: 'image', media: 'img/dimavix.webp' },
       { name: 'Дмитрий', moment: '', type: 'image', media: 'img/dmitriy.webp' },
       { name: 'Дима', moment: '', type: 'image', media: 'img/sandro.webp' },
-      { name: "Тарас", moment: '', type: 'image', media: 'img/taras.jfif' },
+      { name: "Тарас", moment: '', type: 'image', media: 'img/asd.jpg' },
     ]
   },
   {
@@ -537,15 +545,17 @@ const NOMINATIONS = [
     ]
   },
   {
-    id: 'tournament_of_year',
+    id: 'event_of_year',
     emoji: '🏆',
-    title: 'Турнир года',
-    desc: 'Самый зрелищный, напряжённый и легендарный турнир, который запомнился всем.(НИ ОДИН ТУРНИР НЕ БЫЛ СЫГРАН)',
+    title: 'Событие года',
+    
+    desc: 'Самое зрелищное, напряжённое и легендарное событие, которое запомнилось всем.',
     candidates: [
-      { name: 'Турнир по CS2', moment: 'Описание турнира 1', type: 'image', media: 'img/cs2_tournament.png' },
-      { name: 'Турнир по DEADLOCK', moment: 'Описание турнира 2', type: 'image', media: 'img/дедлок_турнир.png' },
-      { name: 'Турнир по DOTA 2', moment: 'Описание турнира 3', type: 'image', media: 'img/dota2_tournament.png' },
-      { name: 'Турнир по CS2(ANSAR CUP)', moment: 'Описание турнира 4', type: 'image', media: 'img/ansar_cup_tournament.png' },
+      { name: 'Саня уплыл', moment: '', type: 'image', media: 'img/саняуплыл.jfif' },
+      { name: 'Турнир по CS2', moment: '', type: 'image', media: 'img/cs2_tournament.png' },
+      { name: 'Турнир по DEADLOCK', moment: '', type: 'image', media: 'img/дедлок_турнир.png' },
+      { name: 'Турнир по DOTA 2', moment: '', type: 'image', media: 'img/dota2_tournament.png' }
+      
     ]
   },
   {
@@ -568,7 +578,7 @@ const NOMINATIONS = [
     desc: 'Человек, который залетел на сервер и сразу стал своим.',
     coverMedia: true,
     candidates: [
-      { name: 'Адель', moment: 'Участник сервера с 28 августа 2026 года', type: 'image', media: 'img/жекажирный.png' },
+      { name: 'Адель', moment: 'Участник сервера с 28 августа 2026 года', type: 'image', media: 'img/адельсяблоками.png' },
       { name: 'Катя', moment: 'Участница сервера с 29 ноября 2026 года', type: 'image', media: 'img/katya.jpg' },
       { name: 'Богдан', moment: 'Участник сервера с 22 июля 2026 года', type: 'image', media: 'img/bogdan.jpg' },
       { name: 'Максим', moment: 'Участник сервера с 23 сентября 2026 года', type: 'image', media: 'img/maks.jpg' },
@@ -580,10 +590,10 @@ const NOMINATIONS = [
     title: 'Хайлайт года',
     desc: 'Тот самый клатч, фраг или момент чистого скилла, который вошёл в историю.',
     candidates: [
-      { name: 'Кандидат 1', moment: 'Описание хайлайта 1', type: 'video', media: '' },
-      { name: 'Кандидат 2', moment: 'Описание хайлайта 2', type: 'video', media: '' },
-      { name: 'Кандидат 3', moment: 'Описание хайлайта 3', type: 'video', media: '' },
-      { name: 'Кандидат 4', moment: 'Описание хайлайта 4', type: 'video', media: '' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/taras_kirasy_prodal.mp4' },
+      { name: 'Никита', moment: '', type: 'video', media: 'vid/ansar_sand.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/tarasnalione.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/поравключатся.mp4' },
     ]
   },
   {
@@ -592,10 +602,10 @@ const NOMINATIONS = [
     title: 'Водитель года',
     desc: 'Этому парню НЕ доверяют руль, но он всё равно рулит.',
     candidates: [
-      { name: 'Адель', moment: 'Описание момента 1', type: 'video', media: 'vid/adel_k.mp4' },
-      { name: 'Адель', moment: 'Описание момента 2', type: 'video', media: 'vid/adel_u.mp4' },
-      { name: 'Максим', moment: 'Описание момента 3', type: 'video', media: 'vid/maks_a.mp4' },
-      { name: 'Кандидат 4', moment: 'Описание момента 4', type: 'video', media: '' },
+      { name: 'Адель', moment: '', type: 'video', media: 'vid/adel_k.mp4' },
+      { name: 'Адель', moment: '', type: 'video', media: 'vid/adel_u.mp4' },
+      { name: 'Максим', moment: '', type: 'video', media: 'vid/maks_a.mp4' },
+      { name: 'Адель', moment: '', type: 'video', media: 'vid/лехувысадили.mp4' },
     ]
   },
   {
@@ -608,6 +618,17 @@ const NOMINATIONS = [
       { name: 'Ансар', moment: 'ДАВАААЙ', type: 'video', media: 'vid/ansar_single_draft.mp4' },
       { name: 'Адель', moment: 'Детишки папа хочет', type: 'video', media: 'vid/детишки.mp4' },
       { name: 'Тарас', moment: 'Хохлы 200', type: 'video', media: 'vid/hohl200.mp4' },
+    ]
+  },
+  {
+    id: 'highlight_of_last_year',
+    emoji: '☃️',
+    title: 'Хайлайт прошлых лет',
+    desc: '',
+    candidates: [
+      { name: 'Леха', moment: '', type: 'video', media: 'vid/lehaabadon.mp4' },
+      { name: 'Данила', moment: '', type: 'video', media: 'vid/adelidanila.mp4' },
+      { name: 'Тарас', moment: '', type: 'video', media: 'vid/tarasnaunderlorde.mp4' },
     ]
   },
 
@@ -717,6 +738,7 @@ function updateProgress() {
 function renderForm() {
   $('list').replaceChildren(...NOMINATIONS.map(nom => {
     const card = el('button', nom.featured ? 'glass nom featured' : 'glass nom');
+    card.classList.add(`n-${nom.id}`);
     card.type = 'button';
     const icon = el('span', 'emoji');
     icon.innerHTML = nom.emoji || '⭐';
@@ -814,6 +836,7 @@ function openNomination(nom, card, pick) {
   $('mDesc').textContent = nom.desc;
   $('mClose').textContent = isMulti ? 'Готово' : 'Закрыть';
   $('modal').style.setProperty('--spark', getComputedStyle(card).getPropertyValue('--spark'));
+  $('modal').classList.toggle('wide', nom.id === 'match_of_year');
 
   const grid = $('mOptions');
   grid.classList.toggle('names-only', Boolean(nom.noMedia));
