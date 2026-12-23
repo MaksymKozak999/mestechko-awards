@@ -422,7 +422,7 @@ const NOMINATIONS = [
     desc: 'Главная награда года. Человек, на котором держался весь сервер, мемы, войсы и вайб 2026-го.',
     featured: true,
     noMedia: true,
-    candidates: ALL_CANDIDATES_KING
+    candidates: ALL_CANDIDATES
   },
   {
     id: 'mestechko_queen',
@@ -594,6 +594,7 @@ const NOMINATIONS = [
       { name: 'Никита', moment: '', type: 'video', media: 'vid/ansar_sand.mp4' },
       { name: 'Тарас 2', moment: '', type: 'video', media: 'vid/tarasnalione.mp4' },
       { name: 'Тарас 3', moment: '', type: 'video', media: 'vid/поравключатся.mp4' },
+      { name: 'Тарас и Соретта', moment: 'Тир лист калашей > Зомбоид с пацанами', type: 'image', media: 'img/калаш.jfif' }
     ]
   },
   {
@@ -635,7 +636,7 @@ const NOMINATIONS = [
 ];
 
 // ===== КОД =====
-const DEMO = false;
+const DEMO = true;
 const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function checkClosed() {
