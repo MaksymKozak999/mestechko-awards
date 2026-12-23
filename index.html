@@ -404,13 +404,13 @@ const CEREMONY = 'Церемония: 27 декабря в 21:00 по МСК в 
 
 const ALL_CANDIDATES = [
   'Саня', 'Ансар', 'Адель', 'Максим', 'Богенбай',
-  'Леха', 'Богдан', 'Дима', 'Дмитрий','Тарас','Артем',
+  'Леха', 'Богдан', 'Димаvix', 'Дмитрий','Тарас','Артем',
   'Володя', 'Олег', 'Дима', 'Никита', 'Данила', 'Катя'
 ];
 
 const ALL_CANDIDATES_KING = [
   'Саня', 'Ансар', 'Адель', 'Максим', 'Богенбай',
-  'Леха', 'Богдан', 'Дима', 'Дмитрий','Артем',
+  'Леха', 'Богдан', 'Димаvix', 'Дмитрий','Артем',
   'Володя', 'Олег', 'Дима', 'Никита', 'Данила', 'Катя'
 ];
 
@@ -526,7 +526,7 @@ const NOMINATIONS = [
     coverMedia: true,
     desc: 'У нас много Дим, но только один из них заслуживает звание «Дима года».',
     candidates: [
-      { name: 'Дима', moment: '', type: 'image', media: 'img/dimavix.webp' },
+      { name: 'Димаvix', moment: '', type: 'image', media: 'img/dimavix.webp' },
       { name: 'Дмитрий', moment: '', type: 'image', media: 'img/dmitriy.webp' },
       { name: 'Дима', moment: '', type: 'image', media: 'img/sandro.webp' },
       { name: "Тарас", moment: '', type: 'image', media: 'img/asd.jpg' },
@@ -637,6 +637,13 @@ const NOMINATIONS = [
 // ===== КОД =====
 const DEMO = false;
 const db = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function checkClosed() {
+  const { data } = await db.rpc('get_results');
+  if (data?.length) location.replace('results.html');
+}
+checkClosed();
+setInterval(checkClosed, 30000);
 const $ = id => document.getElementById(id);
 const answers = {};
 let user = null;

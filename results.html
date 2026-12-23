@@ -192,6 +192,7 @@ main{
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const NOM_TITLES = {
   mestechko_king: 'Mestechko King',
@@ -210,6 +211,8 @@ const NOM_TITLES = {
   driver_of_year: 'Водитель года',
   phrase_of_year: 'Фраза года',
   track_of_year: 'Трек года',
+  event_of_year: 'Событие года',
+  highlight_of_last_year: 'Хайлайт прошлых лет',
 };
 
 const $ = id => document.getElementById(id);
@@ -396,6 +399,20 @@ $('loadDemo').onclick = () => {
     { answers: { mestechko_king: 'Ансар(Answere)', doter_of_year: ['Дима(dimavix)', 'Максим(eclipse)'], game_of_year: 'Dota 2' } },
   ]);
 };
+
+const db = window.supabase.createClient(
+  'https://mprrpalsujguyxlsucus.supabase.co',
+  'sb_publishable_oVgQKf0mfUPRJEiJ66LZJg_6jb-2uvh');
+
+$('loader').innerHTML = '<h1>Итоги Премии 2026</h1><p class="muted">Откроются 27 декабря в 21:00 МСК</p>';
+
+async function loadResults() {
+  const { data, error } = await db.rpc('get_results');
+  if (error) console.error(error);
+  if (data?.length) { parseVotes(data); $('voterCount').textContent = ''; }
+  else setTimeout(loadResults, 15000);
+}
+loadResults();
 </script>
 </body>
 </html>
